@@ -4,6 +4,7 @@ namespace Plugins\Membership;
 
 use App\Core\Contracts\PluginContract;
 use App\Core\DashboardWidget;
+use App\Core\RegistrationManager;
 use App\Events\CollectDashboardWidgets;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
@@ -48,6 +49,9 @@ class Plugin implements PluginContract
 
     public function boot(): void
     {
+        // Enable public user registration while this plugin is active.
+        app(RegistrationManager::class)->enable();
+
         // Register plugin routes
         Route::middleware('web')->group(plugins_path('Membership/routes/web.php'));
 
